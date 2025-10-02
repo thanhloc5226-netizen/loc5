@@ -7,19 +7,17 @@
     <meta name="author" content="Untree.co">
     <link rel="shortcut icon" href="{% static 'images/favicon.png' %}">
 
-    <meta name="description" content=""/>
-    <meta name="keywords" content="bootstrap, bootstrap4"/>
+    <meta name="description" content="Nội thất hiện đại, bền đẹp cho mọi không gian sống"/>
+    <meta name="keywords" content="nội thất, furniture, shop, blog, decor, chair, sofa, bàn ghế"/>
 
-    <!-- Bootstrap CSS -->
     <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <link href="{% static 'css/tiny-slider.css' %}" rel="stylesheet">
     <link href="{% static 'css/style.css' %}" rel="stylesheet">
-    <title>{% block title %}Furni{% endblock %}</title>
+    <title>{% block title %}Furni | Trang chủ{% endblock %}</title>
 </head>
 
 <body>
-<!-- Start Header/Navigation -->
 <nav class="custom-navbar navbar navbar-expand-md navbar-dark bg-dark" arial-label="Furni navigation bar">
     <div class="container">
         <a class="navbar-brand" href="{% url 'index' %}">Furni<span>.</span></a>
@@ -31,14 +29,24 @@
 
         <div class="collapse navbar-collapse" id="navbarsFurni">
             <ul class="custom-navbar-nav navbar-nav ms-auto mb-2 mb-md-0">
-                <li class="nav-item active">
+                <li class="nav-item {% block home_active %}{% endblock %}">
                     <a class="nav-link" href="{% url 'index' %}">Home</a>
                 </li>
-                <li><a class="nav-link" href="{% url 'furni_app:shop' %}">Shop</a></li>
-                <li><a class="nav-link" href="{% url 'furni_app:about' %}">About us</a></li>
-                <li><a class="nav-link" href="{% url 'furni_app:service' %}">Services</a></li>
-                <li><a class="nav-link" href="{% url 'furni_app:blog' %}">Blog</a></li>
-                <li><a class="nav-link" href="{% url 'furni_app:contact' %}">Contact us</a></li>
+                <li class="nav-item {% block shop_active %}{% endblock %}">
+                    <a class="nav-link" href="{% url 'furni_app:shop' %}">Shop</a>
+                </li>
+                <li class="nav-item {% block about_active %}{% endblock %}">
+                    <a class="nav-link" href="{% url 'furni_app:about' %}">About us</a>
+                </li>
+                <li class="nav-item {% block service_active %}{% endblock %}">
+                    <a class="nav-link" href="{% url 'furni_app:service' %}">Services</a>
+                </li>
+                <li class="nav-item {% block blog_active %}{% endblock %}">
+                    <a class="nav-link" href="{% url 'furni_app:blog' %}">Blog</a>
+                </li>
+                <li class="nav-item {% block contact_active %}{% endblock %}">
+                    <a class="nav-link" href="{% url 'furni_app:contact' %}">Contact us</a>
+                </li>
             </ul>
 
             <ul class="custom-navbar-cta navbar-nav mb-2 mb-md-0 ms-5">
@@ -48,12 +56,9 @@
         </div>
     </div>
 </nav>
-<!-- End Header/Navigation -->
-
 {% block body_block %}
 {% endblock %}
 
-<!-- Start Footer Section -->
 <footer class="footer-section">
     <div class="container relative">
         <div class="sofa-img">
@@ -87,7 +92,7 @@
 
         <div class="row g-5 mb-5">
             <div class="col-lg-4">
-                <div class="mb-4 footer-logo-wrap"><a href="#" class="footer-logo">Furni<span>.</span></a></div>
+                <div class="mb-4 footer-logo-wrap"><a href="{% url 'index' %}" class="footer-logo">Furni<span>.</span></a></div>
                 <p class="mb-4">Donec facilisis quam ut purus rutrum lobortis. Donec vitae odio quis nisl dapibus malesuada...</p>
                 <ul class="list-unstyled custom-social">
                     <li><a href="#"><span class="fa fa-brands fa-facebook-f"></span></a></li>
@@ -101,10 +106,10 @@
                 <div class="row links-wrap">
                     <div class="col-6 col-sm-6 col-md-3">
                         <ul class="list-unstyled">
-                            <li><a href="#">About us</a></li>
-                            <li><a href="#">Services</a></li>
-                            <li><a href="#">Blog</a></li>
-                            <li><a href="#">Contact us</a></li>
+                            <li><a href="{% url 'furni_app:about' %}">About us</a></li>
+                            <li><a href="{% url 'furni_app:service' %}">Services</a></li>
+                            <li><a href="{% url 'furni_app:blog' %}">Blog</a></li>
+                            <li><a href="{% url 'furni_app:contact' %}">Contact us</a></li>
                         </ul>
                     </div>
                     <div class="col-6 col-sm-6 col-md-3">
@@ -152,19 +157,21 @@
         </div>
     </div>
 </footer>
-<!-- End Footer Section -->
-
 <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
 <script src="{% static 'js/tiny-slider.js' %}"></script>
 <script src="{% static 'js/custom.js' %}"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+    // Hàm này được giữ nguyên vì nó là logic quan trọng cho giỏ hàng
     function updateCartTotals() {
         let subtotal = 0;
         document.querySelectorAll(".product-row").forEach(row => {
             let totalCell = row.querySelector(".product-total");
-            subtotal += parseFloat(totalCell.textContent.replace("$", "")) || 0;
+            // Đảm bảo xử lý lỗi khi không tìm thấy phần tử
+            if (totalCell) {
+                subtotal += parseFloat(totalCell.textContent.replace("$", "")) || 0;
+            }
         });
         if (document.getElementById("cart-subtotal"))
             document.getElementById("cart-subtotal").textContent = "$" + subtotal.toFixed(2);
@@ -177,7 +184,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const increaseBtn = row.querySelector(".increase");
         const quantityInput = row.querySelector(".quantity-amount");
         const totalElement = row.querySelector(".product-total");
-        const price = parseFloat(row.querySelector(".product-price").dataset.price);
+
+        // Kiểm tra tất cả các phần tử có tồn tại không trước khi gán sự kiện
+        if (!decreaseBtn || !increaseBtn || !quantityInput || !totalElement) return;
+
+        const priceElement = row.querySelector(".product-price");
+        const price = parseFloat(priceElement ? priceElement.dataset.price : 0);
 
         function updateRowTotal() {
             let qty = parseInt(quantityInput.value) || 1;

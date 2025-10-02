@@ -1,200 +1,155 @@
 {% extends 'base.html' %}
 {% load static %}
+
+{% block title %}Furni | Chi tiết Blog{% endblock %}
+{% block blog_active %}active{% endblock %}
+
 {% block body_block %}
-<!-- Start Hero Section -->
+
 <div class="hero">
     <div class="container">
-        {% if about %}
+        {% if about.2 %}
         <div class="row justify-content-between">
-            <div class="col-lg-5">
+            <div class="col-lg-5 order-lg-1">
                 <div class="intro-excerpt">
-                    <h1><span class="d-block">{{ about.2.title }}</span></h1>
-                    <p class="mb-4">{{ about.2.description }}</p>
-                    <p><a href="" class="btn btn-secondary me-2">Shop Now</a><a href="#"
-                                                                                class="btn btn-white-outline">Explore</a>
+                    <h1><span class="d-block">{{ about.2.title|default:"Blog" }}</span></h1>
+                    <p class="mb-4">{{ about.2.description|default:"Chi tiết bài viết" }}</p>
+                    <p>
+                        <a href="{% url 'furni_app:shop' %}" class="btn btn-secondary me-2">Shop Now</a>
+                        <a href="{% url 'furni_app:contact' %}" class="btn btn-white-outline">Contact Us</a>
                     </p>
                 </div>
             </div>
-            <div class="col-lg-7">
+            <div class="col-lg-7 order-lg-2">
                 <div class="hero-img-wrap">
-                    <img src="/{{ about.2.image }}" class="img-fluid">
+                     <img src="{% if about.2.image.url %}{{ about.2.image.url }}{% else %}/{{ about.2.image }}{% endif %}" class="img-fluid" alt="Blog Banner Image">
                 </div>
             </div>
         </div>
         {% else %}
-        <p>toi bi ngu</p>
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <div class="intro-excerpt">
+                    <h1><span class="d-block">Blog Details</span></h1>
+                </div>
+            </div>
+        </div>
         {% endif %}
     </div>
 </div>
-<!-- End Hero Section -->
-
-<div class="container">
-    <div class="row my-5">
+<div class="site-section">
+    <div class="container">
         {% if item_detail %}
-        <div class="col-lg-8 col-md-8 mx-auto">
-            <img src="/{{ item_detail.image }}" alt="">
-        </div>
-        <div class="col-lg-4 col-md-4 mx-auto">
-            <a href=""><h3>{{ item_detail.title }}</h3></a>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vestibulum ipsum a enim interdum laoreet.
-                Nam maximus orci augue, quis ullamcorper tellus pretium vel. Cras leo ipsum, porttitor quis suscipit in,
-                ornare hendrerit sem. Quisque bibendum est quis libero ultrices, nec bibendum risus pretium. Nunc
-                finibus molestie augue, ultricies pulvinar leo rutrum a. Quisque eget sapien varius, porta erat a,
-                commodo orci. Donec aliquam luctus luctus. Quisque aliquet volutpat odio semper egestas. Quisque vel
-                tristique tortor, sed dapibus augue. Curabitur nec dapibus libero. Etiam et pretium tellus. Duis vel
-                eleifend neque. Pellentesque condimentum quam consequat sapien elementum ornare. Ut congue rhoncus
-                rhoncus. Sed dictum auctor commodo.
-
-                Morbi massa eros, gravida et enim eu, tempus interdum sapien. In maximus quam id enim ornare aliquet.
-                Praesent lacinia volutpat elementum. Nullam mauris elit, elementum vitae quam et, tincidunt maximus
-                eros. Sed pretium, nisi eget rutrum iaculis, ante lectus pharetra urna, sed scelerisque purus ante a
-                dui. Morbi tempor augue ut tortor feugiat aliquam. Duis id quam faucibus, lacinia risus vitae,
-                vestibulum nisl. Integer erat sapien, faucibus a sodales id, consectetur in elit.
-
-                Aliquam viverra eros ut massa dapibus, vitae pellentesque velit pharetra. Vestibulum facilisis sapien
-                nec dui feugiat, at porttitor sem pulvinar. Donec suscipit venenatis commodo. Nullam vitae elit
-                consequat, fringilla tortor sit amet, ultricies sapien. Phasellus pharetra in purus condimentum
-                vulputate. Vivamus vel nisi elit. Aliquam vestibulum dui mauris, nec mollis quam mattis dapibus.
-                Phasellus condimentum molestie dictum. Fusce malesuada congue quam, in blandit lorem fermentum ut. Sed
-                malesuada lectus vitae vestibulum suscipit. Vivamus varius in ante eu vestibulum. Vestibulum at massa a
-                justo dapibus fermentum. Maecenas ante mi, porta nec massa sed, ultricies ultricies ex. Nunc sed
-                consequat justo. Fusce neque erat, pulvinar eu erat eu, aliquam ultricies lorem. Maecenas sit amet
-                ligula eu risus blandit posuere consectetur quis nunc.</p>
-            <div class="meta">
-                <a href="#">{{ item_detail.author }}</a>
+        <div class="row my-5 justify-content-center">
+            <div class="col-lg-8 col-md-10 mb-4">
+                <img src="{% if item_detail.image.url %}{{ item_detail.image.url }}{% else %}/{{ item_detail.image }}{% endif %}" alt="{{ item_detail.title }}" class="img-fluid rounded">
             </div>
+
+            <div class="col-lg-8 col-md-10 blog-content-detail">
+
+                <h2 class="mb-3">{{ item_detail.title }}</h2>
+                <div class="meta mb-4">
+                    <span class="d-inline-block me-3"><span class="fa fa-user me-1"></span> {{ item_detail.author|default:"Admin" }}</span>
+                    </div>
+
+                <div class="article-body">
+                    <p>{{ item_detail.content|default:"Đây là nơi nội dung chi tiết của bài viết được hiển thị." }}</p>
+
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vestibulum ipsum a enim interdum laoreet.
+                        Nam maximus orci augue, quis ullamcorper tellus pretium vel. Cras leo ipsum, porttitor quis suscipit in,
+                        ornare hendrerit sem. Quisque bibendum est quis libero ultrices, nec bibendum risus pretium...</p>
+
+                    </div>
+
+            </div>
+        </div>
+        {% else %}
+        <div class="row justify-content-center">
+             <div class="col-lg-8 text-center py-5">
+                <p>Không tìm thấy chi tiết bài viết này.</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+<div class="blog-section pt-0">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">Bài viết liên quan</h2>
+        <div class="row">
+            {% if item %}
+            {% for i in item %}
+            <div class="col-12 col-sm-6 col-md-4 mb-5">
+                <div class="post-entry">
+                    <a href="{% url 'furni_app:blog_detail' id=i.pk %}" class="post-thumbnail">
+                        <img src="{% if i.image.url %}{{ i.image.url }}{% else %}/{{ i.image }}{% endif %}" alt="{{ i.title }}" class="img-fluid">
+                    </a>
+                    <div class="post-content-entry">
+                        <h3><a href="{% url 'furni_app:blog_detail' id=i.pk %}">{{ i.title }}</a></h3>
+                        <div class="meta">
+                            <a href="#">By {{ i.author|default:"Admin" }}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
             {% else %}
-            <p>toi bi ngu</p>
-            {%endif%}
+            <div class="col-12 text-center">
+                <p>Không có bài viết liên quan nào.</p>
+            </div>
+            {% endif %}
         </div>
     </div>
-    <!-- Start Blog Section -->
-    <div class="blog-section">
-        <div class="container">
+</div>
+<div class="testimonial-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7 mx-auto text-center">
+                <h2 class="section-title">Testimonials</h2>
+            </div>
+        </div>
 
-            <div class="row">
-                {% if item %}
-                {% for i in item %}
-                <div class="col-12 col-sm-6 col-md-4 mb-5">
-                    <div class="post-entry">
-                        <a href="{% url 'furni_app:blog_detail' id=i.pk %}" class="post-thumbnail"><img src="/{{ i.image }}"
-                                                                                              alt="Image"
-                                                                                              class="img-fluid"></a>
-                        <div class="post-content-entry">
-                            <h3><a href="#">{{ i.title }}</a></h3>
-                            <div class="meta">
-                                <a href="#">{{ i.author }}</a>
-                            </div>
-                        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                <div class="testimonial-slider-wrap text-center">
+                    <div id="testimonial-nav">
+                        <span class="prev" data-controls="prev"><span class="fa fa-chevron-left"></span></span>
+                        <span class="next" data-controls="next"><span class="fa fa-chevron-right"></span></span>
                     </div>
-                </div>
-                {% endfor %}
-                {% else %}
-                <p>toi bi ngu</p>
-                {% endif %}
-            </div>
-        </div>
-    </div>
-    <!-- End Blog Section -->
-    <!-- Start Testimonial Slider -->
-    <div class="testimonial-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-7 mx-auto text-center">
-                    <h2 class="section-title">Testimonials</h2>
-                </div>
-            </div>
-
-            <div class="row justify-content-center">
-                <div class="col-lg-12">
-                    <div class="testimonial-slider-wrap text-center">
-
-                        <div id="testimonial-nav">
-                            <span class="prev" data-controls="prev"><span class="fa fa-chevron-left"></span></span>
-                            <span class="next" data-controls="next"><span class="fa fa-chevron-right"></span></span>
+                    <div class="testimonial-slider">
+                        {% if testimonial %}
+                        {% for i in testimonial %}
+                        <div class="item">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8 mx-auto">
+                                    <div class="testimonial-block text-center">
+                                        <blockquote class="mb-5">
+                                            <p>"{{ i.description }}"</p>
+                                        </blockquote>
+                                        <div class="author-info">
+                                            <div class="author-pic">
+                                                <img src="{% if i.image.url %}{{ i.image.url }}{% else %}/{{ i.image }}{% endif %}" alt="{{ i.name }}" class="img-fluid">
+                                            </div>
+                                            <h3 class="font-weight-bold">{{ i.name }}</h3>
+                                            <span class="position d-block mb-3">{{ i.position }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-
-                        <div class="testimonial-slider">
-                            {% if testimonial %}
-                            {% for i in testimonial %}
-                            <div class="item">
-                                <div class="row justify-content-center">
-                                    <div class="col-lg-8 mx-auto">
-
-                                        <div class="testimonial-block text-center">
-                                            <blockquote class="mb-5">
-                                                <p>{{ i.description }}</p>
-                                            </blockquote>
-
-                                            <div class="author-info">
-                                                <div class="author-pic">
-                                                    <img src="/{{ i.image }}" alt="Maria Jones"
-                                                         class="img-fluid">
-                                                </div>
-                                                <h3 class="font-weight-bold">{{ i.name }}</h3>
-                                                <span class="position d-block mb-3">{{ i.position }}</span>
-                                            </div>
-                                        </div>
-
-                                    </div>
+                        {% endfor %}
+                        {% else %}
+                        <div class="item">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8 mx-auto">
+                                    <p>Hiện chưa có lời chứng thực nào.</p>
                                 </div>
                             </div>
-                            <div class="item">
-                                <div class="row justify-content-center">
-                                    <div class="col-lg-8 mx-auto">
-
-                                        <div class="testimonial-block text-center">
-                                            <blockquote class="mb-5">
-                                                <p>{{ i.description }}</p>
-                                            </blockquote>
-
-                                            <div class="author-info">
-                                                <div class="author-pic">
-                                                    <img src="/{{ i.image }}" alt="Maria Jones"
-                                                         class="img-fluid">
-                                                </div>
-                                                <h3 class="font-weight-bold">{{ i.name }}</h3>
-                                                <span class="position d-block mb-3">{{ i.position }}</span>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="row justify-content-center">
-                                    <div class="col-lg-8 mx-auto">
-
-                                        <div class="testimonial-block text-center">
-                                            <blockquote class="mb-5">
-                                                <p>{{ i.description }}</p>
-                                            </blockquote>
-
-                                            <div class="author-info">
-                                                <div class="author-pic">
-                                                    <img src="/{{ i.image }}" alt="Maria Jones"
-                                                         class="img-fluid">
-                                                </div>
-                                                <h3 class="font-weight-bold">{{ i.name }}</h3>
-                                                <span class="position d-block mb-3">{{ i.position }}</span>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- END item -->
-                            {% endfor %}
-                            {% else %}
-                            <p>toi bi ngu</p>
-                            {% endif %}
-
                         </div>
-
+                        {% endif %}
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <!-- End Testimonial Slider -->
-    {% endblock %}
+</div>
+{% endblock %}
